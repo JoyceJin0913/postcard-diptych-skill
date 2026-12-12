@@ -18,6 +18,8 @@ If the task is image generation or photo editing, obey the host environment's im
 
 Read [references/design-workflow.md](references/design-workflow.md) for scene analysis, pairing, visual hierarchy, and review criteria. Read [references/layout-schema.md](references/layout-schema.md) when producing or editing a render specification.
 
+For a background that should relate to the photographs, read [references/background-prompts.md](references/background-prompts.md). It covers theme extraction, layout-aware prompt writing, standalone assets, and background-only revisions, with adaptable examples.
+
 ## Default composition
 
 Use these as the starting template, not restrictions on a user's different reference:
@@ -35,7 +37,7 @@ Use these as the starting template, not restrictions on a user's different refer
 2. **Read the photographs.** Make a concise scene card for each: subject, orientation, meaningful spatial relationships, dominant direction, color/value weight, quiet regions, and safe cropping area. A contact sheet can help with many photos.
 3. **Assign photo roles.** Fit the source to the intended slot and story. Prefer viable crops, complementary content, and coherent light/color; allow the user to lock any meaningful photo even if it scores poorly aesthetically.
 4. **Write a layout specification.** Give every layer a stable ID. Keep text verbatim and explicit. Use real font files for multilingual output. Keep source photographs separate from generated background assets.
-5. **Make optional illustration assets.** Derive one or two shapes from the scene, simplify vegetation, and reserve quiet areas. Where image generation is authorized and available, generate the background as its own asset. Keep identifying photographic content out of a background-generation request unless it is necessary and authorized.
+5. **Make an optional background asset.** When a themed background is requested or suits new artwork, derive one or two recognizable motifs from the selected photographs or the user's stated theme. Use the accepted card geometry to place them in visible background areas; reduce their visual weight to suit the photos. Follow the background-prompt reference to generate a standalone asset with the available image tool. Plain paper can remain plain. Keep identifying photographic content out of a background-generation request unless it is necessary and authorized.
 6. **Render and inspect.** Render original files through the specified crops and filters. Check a thumbnail for hierarchy and the full image for photo detail, text, crop safety, and paper effects. Correct the observed issue in its own layer.
 
 Use user-supplied text exactly. For a requested existing poem or quotation, verify the wording and author from a reliable source; do not fabricate an attribution. Use explicit line breaks and check every character in the final render. Dates and places require user input or reliable metadata.
@@ -76,7 +78,7 @@ Examples:
 
 - “字体像参考图”：change the selected font file, size, tracking, and alignment.
 - “拍立得再旧一点”：change that photo layer's filter strength; keep grain seeds fixed for reproducibility.
-- “换底图”：replace the background asset or paper settings.
+- “换底图／背景和照片主题相关”：follow the background-prompt reference; replace only the background asset or paper settings in a sibling version, preserving the accepted foreground layers.
 - “换一句诗”：replace the relevant text and attribution layers; recheck text fit.
 - “换照片”：replace the source and crop of that photo slot; recheck subject safety.
 
@@ -85,5 +87,7 @@ Do not repeatedly feed flattened generated images back as the original photograp
 ## Deliver
 
 Show the artwork and briefly explain the central selection/composition choice. Link the output and editable specification when useful. Keep originals and local project paths out of published examples. Publishing a skill or a project does not by itself authorize publishing its source photographs, private metadata, or third-party reference artwork.
+
+For a generated background, save its final prompt and asset in the local project, record the image tool used, and link the prompt when useful for reuse. Judge it in the finished collage, not only as a standalone illustration.
 
 This workflow adapts scene reading, restraint, and targeted review from Gathered Scenes Zine. Follow this diptych reference and user intent for ratio, borders, language, text length, and background density; the other style's 3:5 ratio, torn seams, and structural high-chroma color are not defaults here.

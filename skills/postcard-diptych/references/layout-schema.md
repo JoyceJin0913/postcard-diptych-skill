@@ -77,6 +77,8 @@ Keep reference card edges square and upright. The instant-photo frame may have a
 
 A background asset is a photo layer near the beginning with `box:[0,0,1,1]`. Paint the two cards above it. Paper-only backgrounds need no image layer. The renderer does not search for or download background art.
 
+Transparent PNG artwork retains its alpha in a photo layer. To add themed decoration while keeping an existing paper asset, place the transparent artwork after the paper and before the cards, with no instant-photo filter. See [background-prompts.md](background-prompts.md) for generating and reviewing these assets.
+
 ## Text
 
 ```json
