@@ -1,0 +1,95 @@
+# 双明信片 · Postcard Diptych
+
+一个为旅行照片设计的 Codex Skill：先理解照片与参考图，再把照片、卡片、拍立得、文字和背景编排为独立图层，制作上下两张明信片组成的拼贴图。
+
+支持单张样稿、局部修改和多张成组输出。随附 Python / Pillow 渲染器；既可阅读技能后由 Agent 制作，也可直接用 JSON 配置生成可复现的图片。
+
+![程序生成的合成素材结构示例](docs/synthetic-demo.png)
+
+## 为什么分层
+
+你可以只换一句诗、一个字体、某张照片的裁切、拍立得滤镜或背景。每次渲染都读取原始素材和明确的配置，便于保留接受过的版本。图片模型可用于独立的背景插画；照片和文字通过脚本合成。
+
+默认画布 3:4，上卡约 16:9，下卡约 3:2。上卡采用窄白条、大风景和叠压拍立得；下卡采用竖幅主照与错位图文区域。用户的其他版式要求优先。
+
+## 安装为 Codex Skill
+
+```bash
+git clone https://github.com/JoyceJin0913/postcard-diptych-skill.git
+cd postcard-diptych-skill
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r skills/postcard-diptych/requirements.txt
+mkdir -p ~/.codex/skills
+cp -R skills/postcard-diptych ~/.codex/skills/
+```
+
+如果目标目录已经存在，请先比较自己的修改再更新。使用新的 Codex 对话发现技能，然后输入：
+
+```text
+用 $postcard-diptych 从这些照片里挑选素材，参考上下双明信片结构做一张样稿。
+先说明选片和构图；使用确定性脚本合成，文字保持可编辑。
+```
+
+适合的后续指令：
+
+- “把右侧小图换成这张，检查人物裁切。”
+- “拍立得只加一点低反差、暖色和细颗粒。”
+- “用这句诗，保留原文并核对署名。”
+- “制作9张，先规划每张照片的角色和整组节奏。”
+
+## 不用私人照片的快速试用
+
+环境：Python 3.9+。运行合成示例，生成示例图片、原始占位素材和可编辑配置：
+
+```bash
+python3 skills/postcard-diptych/scripts/make_demo.py --output-dir /tmp/postcard-diptych-demo
+```
+
+示例是程序生成的图形占位素材，用于检查安装与版式，不是 AI 摄影或真实用户照片。
+
+## 用自己的照片
+
+1. 将 `skills/postcard-diptych/assets/layout.example.json` 复制到自己的项目目录。
+2. 为四个 `photo` 图层填写图片路径；相对路径以配置文件所在目录为起点。
+3. 在 `fonts` 中提供中文和英文的字体文件。截图只能参考字形，不能自动提供原字体。
+4. 根据主体位置调整 `focus`、文字框及显式换行，运行验证并渲染。
+
+```bash
+python3 skills/postcard-diptych/scripts/render.py --spec /path/to/layout.json --validate-only
+python3 skills/postcard-diptych/scripts/render.py --spec /path/to/layout.json --output /path/to/postcard.png
+```
+
+生成双倍分辨率：
+
+```bash
+python3 skills/postcard-diptych/scripts/render.py --spec /path/to/layout.json --output /path/to/postcard-2x.png --scale 2
+```
+
+批次文件是配置路径的 JSON 数组，例如 `["page-01.json", "page-02.json"]`：
+
+```bash
+python3 skills/postcard-diptych/scripts/render.py --batch /path/to/batch.json --output-dir /path/to/rendered
+```
+
+配置格式与图层参数见 [layout-schema.md](skills/postcard-diptych/references/layout-schema.md)。照片分析、选片和视觉验收见 [design-workflow.md](skills/postcard-diptych/references/design-workflow.md)。
+
+## 能力边界
+
+渲染器负责本地合成、EXIF 转正、裁切、文字和局部滤镜。照片的内容理解、诗句查证和审美决策由使用技能的 Agent 与用户完成。它不自动连接苹果相册，也不是已经上架的小红书小工具。
+
+若以后移植到网页或小红书小工具，可以复用这里的布局数据和设计规则，另写 Canvas 渲染与平台接入。小红书的联网、字体、存储和相册能力以届时官方规范为准。
+
+中文字体及参考照片需要自行提供。仓库的示例使用合成图形，私人素材应放在忽略的 `local-projects/` 中。MIT 许可覆盖本项目原创代码与文档，不包含用户照片、第三方参考画面或额外字体。
+
+## 验证
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## 设计来源
+
+工作流在 Scene Card、视觉留白与针对性修正的方法上参考了 Zeejay0 的 Gathered Scenes Zine v1.3。双明信片版式规范、布局数据和确定性渲染实现为本项目编写。
+
+MIT License · JoyceJin0913

@@ -1,0 +1,98 @@
+# Layout specification v1
+
+The renderer reads UTF-8 JSON. All asset and font paths are relative to the JSON file's directory, or explicitly absolute for a local project. Keep machine-specific paths out of shared examples. The renderer performs no networking and does not generate or reinterpret photographic subjects.
+
+## Root object
+
+```json
+{
+  "version": 1,
+  "canvas": {"width": 1080, "height": 1440, "color": "#f3eee5", "grain": 0.018, "seed": 17},
+  "fonts": {"cjk": "fonts/cjk.ttf", "latin": "fonts/latin.ttf"},
+  "layers": []
+}
+```
+
+- `version`: `1`.
+- `canvas.width`, `canvas.height`: positive integer output size before `--scale`.
+- `canvas.color`: paper/background color.
+- `canvas.grain`: optional paper noise strength in `[0,1]`; `seed` makes it reproducible.
+- `fonts`: aliases mapped to local font files. Use appropriate licensed font files for sharing. The default font is for ASCII-only demonstrations; non-ASCII text needs an explicit usable font.
+- `layers`: paint order, from back to front. IDs must be unique. Rectangles and instant-photo frames are ordinary independent layers.
+
+Every layer has `id`, `type`, and `box: [x,y,width,height]`, normalized to canvas size. For example `[0.08,0.086,0.84,0.354]` starts 8% from the left, spans 84% of width, and spans 35.4% of height. Coordinates and dimensions must be finite and the box must fit the canvas.
+
+Lengths such as `font_size`, `stroke_width`, `radius`, shadow `blur`, and shadow `offset` are base-canvas pixels. `--scale 2` scales them with the image, producing 2160 × 2880 from a 1080 × 1440 plan.
+
+## Rectangle / cardstock
+
+```json
+{
+  "id": "upper-card",
+  "type": "rect",
+  "box": [0.08,0.086,0.84,0.354],
+  "fill": "#fffefa",
+  "stroke": "#e1ddd6",
+  "stroke_width": 1,
+  "radius": 0,
+  "shadow": {"color":"#302921", "opacity":0.10, "blur":8, "offset":[0,4]}
+}
+```
+
+Keep reference card edges square and upright. The instant-photo frame may have a slightly rounded outer edge and a thicker bottom margin. Paint its frame before its photograph; the two boxes specify the white margins without a separate framing engine.
+
+## Photograph or background image
+
+```json
+{
+  "id": "instant-photo",
+  "type": "photo",
+  "path": "photos/hiking.jpg",
+  "box": [0.157,0.160,0.183,0.184],
+  "fit": "cover",
+  "focus": [0.52,0.65],
+  "filter": {"preset":"instant", "strength":0.25, "seed":23}
+}
+```
+
+- `path`: existing local image; the original is opened read-only. EXIF orientation is applied before cropping.
+- `fit`: `cover` fills the box with cropping; `contain` keeps the whole photograph in the box.
+- `focus`: desired crop focus, normalized within the original image; `[0.5,0.5]` is the center. Subject-aware cropping still needs review.
+- `filter.preset`: `none` or `instant`.
+- `filter.strength`: `[0,1]`, normally `0.15–0.35` for an unobtrusive instant-print effect.
+- `filter.seed`: fixed noise seed. The filter operates only on that photograph.
+
+A background asset is a photo layer near the beginning with `box:[0,0,1,1]`. Paint the two cards above it. Paper-only backgrounds need no image layer. The renderer does not search for or download background art.
+
+## Text
+
+```json
+{
+  "id": "poem-upper",
+  "type": "text",
+  "text": "山气日夕佳",
+  "font": "cjk",
+  "font_size": 22,
+  "box": [0.083,0.094,0.155,0.040],
+  "color": "#832e31",
+  "align": "left",
+  "line_height": 1.25,
+  "tracking": 0
+}
+```
+
+The text box's upper edge is the layout anchor. The renderer supports explicit newlines and wraps text to the box; text that cannot fit fails instead of silently clipping or changing the words. To match a reference, set line breaks, box dimensions, and font size deliberately. Check the target font's character coverage and appearance in the output; font file presence alone cannot guarantee every character exists.
+
+Use a real CJK font for Chinese. Do not extract a font file from a screenshot or assume a vaguely similar generated glyph proves a font's identity. Keep the selected font file and its version stable in the local project; distribute it only with the required license.
+
+## Batch
+
+```json
+["page-01/layout.json", "page-02/layout.json", "page-03/layout.json"]
+```
+
+Paths resolve relative to the batch file. Output names use each specification's filename stem, so use `page-01.json`, `page-02.json`, etc. when writing to a shared output directory. Duplicate stems fail rather than overwrite a previous page. Export pages sequentially to control memory.
+
+## Layer-edit examples
+
+Keep the specification as the editable source and save each accepted version. A text edit updates a `text` layer; a crop updates `focus`/`box`; an instant-film change updates one photo's `filter`; a background edit updates `canvas` or the background photo. Layer IDs remain stable across versions. Use original photos in every render so scaling and filtering do not accumulate across revisions.

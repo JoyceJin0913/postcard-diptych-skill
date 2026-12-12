@@ -1,0 +1,4 @@
+interface:
+  display_name: "双明信片 · Postcard Diptych"
+  short_description: "将旅行照片编排成可局部修改的双明信片拼贴，保持原片和排版稳定。"
+  default_prompt: "用 $postcard-diptych 从这些照片中选片，按上下双卡结构制作一张旅行明信片拼贴。"
