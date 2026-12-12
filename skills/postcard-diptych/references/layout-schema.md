@@ -17,12 +17,25 @@ The renderer reads UTF-8 JSON. All asset and font paths are relative to the JSON
 - `canvas.width`, `canvas.height`: positive integer output size before `--scale`.
 - `canvas.color`: paper/background color.
 - `canvas.grain`: optional paper noise strength in `[0,1]`; `seed` makes it reproducible.
-- `fonts`: aliases mapped to local font files. Use appropriate licensed font files for sharing. The default font is for ASCII-only demonstrations; non-ASCII text needs an explicit usable font.
+- `fonts`: aliases mapped to a local font path string, or an object with `path` and optional `index`. `index` selects a face within a font collection such as TTC; it defaults to `0` and must be a nonnegative integer. Existing string values continue to select index `0`. Use appropriate licensed font files for sharing. The default font is for ASCII-only demonstrations; non-ASCII text needs an explicit usable font.
 - `layers`: paint order, from back to front. IDs must be unique. Rectangles and instant-photo frames are ordinary independent layers.
 
 Every layer has `id`, `type`, and `box: [x,y,width,height]`, normalized to canvas size. For example `[0.08,0.086,0.84,0.354]` starts 8% from the left, spans 84% of width, and spans 35.4% of height. Coordinates and dimensions must be finite and the box must fit the canvas.
 
 Lengths such as `font_size`, `stroke_width`, `radius`, shadow `blur`, and shadow `offset` are base-canvas pixels. `--scale 2` scales them with the image, producing 2160 × 2880 from a 1080 × 1440 plan.
+
+To select a particular font-collection face while keeping a separate Latin font:
+
+```json
+{
+  "fonts": {
+    "cjk": {"path": "fonts/cjk.ttc", "index": 6},
+    "latin": "fonts/latin.ttf"
+  }
+}
+```
+
+Collection indices depend on the actual font file; inspect that file to choose the intended family and weight. An unavailable index fails with the alias, path, and requested index instead of silently falling back to another face. Preflight and final rendering use the same selected face.
 
 ## Rectangle / cardstock
 

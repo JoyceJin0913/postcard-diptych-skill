@@ -87,6 +87,23 @@ def _path(value: Any, base_dir: Path, label: str) -> Path:
     return path
 
 
+def _font_reference(value: Any, base_dir: Path, label: str) -> tuple[Path, int]:
+    if isinstance(value, dict):
+        index = _integer(value.get("index", 0), f"{label}.index", minimum=0)
+        return _path(value.get("path"), base_dir, f"{label}.path"), index
+    return _path(value, base_dir, label), 0
+
+
+def _load_font(path: Path, index: int, size: int, label: str) -> ImageFont.FreeTypeFont:
+    try:
+        return ImageFont.truetype(str(path), size, index=index)
+    except (OSError, ValueError, OverflowError) as error:
+        raise RenderError(
+            f"{label} cannot load font {path} at index {index}: {error}; "
+            "check the font file and collection index"
+        ) from error
+
+
 def _box(value: Any, size: tuple[int, int], label: str) -> tuple[int, int, int, int]:
     if not isinstance(value, (list, tuple)) or len(value) != 4:
         raise RenderError(f"{label} must be [x, y, width, height]")
@@ -247,15 +264,12 @@ def _prepare(spec: dict[str, Any], base_dir: str | Path, scale: float) -> dict[s
     grain = _number(canvas.get("grain", 0), "canvas.grain", minimum=0, maximum=1)
     seed = _integer(canvas.get("seed", 0), "canvas.seed")
     base_dir = Path(base_dir).resolve()
-    font_paths = {alias: _path(path, base_dir, f"fonts.{alias}")
-                  for alias, path in _object(spec.get("fonts", {}), "fonts").items()}
+    font_references = {alias: _font_reference(value, base_dir, f"fonts.{alias}")
+                       for alias, value in _object(spec.get("fonts", {}), "fonts").items()}
     fonts: dict[tuple[str | None, int], ImageFont.FreeTypeFont] = {}
     # Validate even unused font aliases, so a broken package fails before export.
-    for alias, path in font_paths.items():
-        try:
-            ImageFont.truetype(str(path), 12)
-        except OSError as error:
-            raise RenderError(f"fonts.{alias} cannot load font {path}: {error}") from error
+    for alias, (path, index) in font_references.items():
+        _load_font(path, index, 12, f"fonts.{alias}")
     raw_layers = spec.get("layers")
     if not isinstance(raw_layers, list):
         raise RenderError("layers must be an ordered array")
@@ -314,7 +328,7 @@ def _prepare(spec: dict[str, Any], base_dir: str | Path, scale: float) -> dict[s
             if not isinstance(text, str):
                 raise RenderError(f"{label}.text must be a string")
             alias = layer.get("font")
-            if alias is not None and (not isinstance(alias, str) or alias not in font_paths):
+            if alias is not None and (not isinstance(alias, str) or alias not in font_references):
                 raise RenderError(f"{label}.font must name an alias in fonts; got {alias!r}")
             if alias is None and not text.isascii():
                 raise RenderError(f"{label} non-ASCII text requires an explicit font alias in fonts")
@@ -322,7 +336,7 @@ def _prepare(spec: dict[str, Any], base_dir: str | Path, scale: float) -> dict[s
             key = (alias, font_size)
             if key not in fonts:
                 try:
-                    fonts[key] = (ImageFont.truetype(str(font_paths[alias]), font_size)
+                    fonts[key] = (_load_font(*font_references[alias], font_size, f"{label}.font ({alias})")
                                   if alias is not None else ImageFont.load_default(size=font_size))
                 except OSError as error:
                     raise RenderError(f"{label} cannot load font: {error}") from error
@@ -334,7 +348,7 @@ def _prepare(spec: dict[str, Any], base_dir: str | Path, scale: float) -> dict[s
             raise RenderError(f"{label}.type must be rect, photo, or text; got {kind!r}")
         layers.append(layer)
     return {"size": size, "background": background, "grain": grain,
-            "seed": seed, "layers": layers, "font_paths": font_paths}
+            "seed": seed, "layers": layers, "font_references": font_references}
 
 
 def validate_spec(spec: dict[str, Any], *, base_dir: str | Path = ".",
@@ -427,8 +441,9 @@ def render_spec(spec: dict[str, Any], *, base_dir: str | Path = ".",
 
 def _protected_paths(spec: dict[str, Any], spec_path: Path) -> set[Path]:
     paths = {spec_path.resolve()}
-    for path in spec.get("fonts", {}).values():
-        paths.add(_path(path, spec_path.parent, "font"))
+    for alias, value in spec.get("fonts", {}).items():
+        path, _ = _font_reference(value, spec_path.parent, f"fonts.{alias}")
+        paths.add(path)
     for layer in spec.get("layers", []):
         if layer.get("type") == "photo":
             paths.add(_path(layer.get("path"), spec_path.parent, "photo"))

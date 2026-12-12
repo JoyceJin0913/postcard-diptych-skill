@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from PIL import Image, ImageChops, ImageFont
 
@@ -145,6 +146,50 @@ class RendererTests(unittest.TestCase):
         renderer.validate_spec(spec, base_dir=self.directory)
         spec["layers"][2]["text"] = "山间漫步"
         with self.assertRaisesRegex(renderer.RenderError, "font lacks glyph"):
+            renderer.validate_spec(spec, base_dir=self.directory)
+
+    def test_font_collection_index_reaches_preflight_and_render_loader(self):
+        font = ImageFont.load_default(size=14)
+        path = self.directory / "collection.ttc"
+        path.write_bytes(font.path.getvalue())
+        spec = self.spec()
+        spec["fonts"] = {"song": {"path": path.name, "index": 6}}
+        spec["layers"][2]["font"] = "song"
+        with mock.patch.object(renderer.ImageFont, "truetype", return_value=font) as loader:
+            renderer.render_spec(spec, base_dir=self.directory)
+        self.assertGreaterEqual(loader.call_count, 2)
+        self.assertTrue(all(call.kwargs.get("index") == 6 for call in loader.call_args_list))
+        self.assertTrue(all(call.args[0] == str(path.resolve()) for call in loader.call_args_list))
+
+    def test_font_object_defaults_to_zero_and_protects_font_source(self):
+        path = self.directory / "latin.ttf"
+        font_data = ImageFont.load_default().path.getvalue()
+        path.write_bytes(font_data)
+        spec = self.spec()
+        spec["fonts"] = {"latin": {"path": path.name}}
+        spec["layers"][2]["font"] = "latin"
+        object_image = renderer.render_spec(spec, base_dir=self.directory)
+        string_spec = deepcopy(spec)
+        string_spec["fonts"]["latin"] = path.name
+        self.assertEqual(object_image.tobytes(),
+                         renderer.render_spec(string_spec, base_dir=self.directory).tobytes())
+        spec_path = self.write_spec(spec)
+        result = self.run_cli("--spec", spec_path, "--output", path)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("overwrite a source", result.stderr)
+        self.assertEqual(path.read_bytes(), font_data)
+
+    def test_invalid_font_collection_indices_fail_clearly(self):
+        path = self.directory / "latin.ttf"
+        path.write_bytes(ImageFont.load_default().path.getvalue())
+        spec = self.spec()
+        for invalid in (-1, 1.5, True, "6"):
+            with self.subTest(index=invalid):
+                spec["fonts"] = {"latin": {"path": path.name, "index": invalid}}
+                with self.assertRaisesRegex(renderer.RenderError, "fonts.latin.index"):
+                    renderer.validate_spec(spec, base_dir=self.directory)
+        spec["fonts"] = {"latin": {"path": path.name, "index": 9999}}
+        with self.assertRaisesRegex(renderer.RenderError, "index 9999.*collection index"):
             renderer.validate_spec(spec, base_dir=self.directory)
 
     def test_exif_orientation_is_applied_before_fitting(self):
