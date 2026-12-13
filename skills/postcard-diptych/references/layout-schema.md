@@ -20,7 +20,7 @@ The renderer reads UTF-8 JSON. All asset and font paths are relative to the JSON
 - `fonts`: aliases mapped to a local font path string, or an object with `path` and optional `index`. `index` selects a face within a font collection such as TTC; it defaults to `0` and must be a nonnegative integer. Existing string values continue to select index `0`. Use appropriate licensed font files for sharing. The default font is for ASCII-only demonstrations; non-ASCII text needs an explicit usable font.
 - `layers`: paint order, from back to front. IDs must be unique. Rectangles and instant-photo frames are ordinary independent layers.
 
-Every layer has `id`, `type`, and `box: [x,y,width,height]`, normalized to canvas size. For example `[0.08,0.086,0.84,0.354]` starts 8% from the left, spans 84% of width, and spans 35.4% of height. Coordinates and dimensions must be finite and the box must fit the canvas.
+Every layer has `id`, `type`, and `box: [x,y,width,height]`, normalized to canvas size. Coordinates and dimensions must be finite and the box must fit the canvas. For a default 148 × 100 mm card, compute its height in pixels as `card_width_px * 100 / 148` before normalizing each dimension against its own canvas axis. Use the same width and height for both cards.
 
 Lengths such as `font_size`, `stroke_width`, `radius`, shadow `blur`, and shadow `offset` are base-canvas pixels. `--scale 2` scales them with the image, producing 2160 × 2880 from a 1080 × 1440 plan.
 
@@ -43,7 +43,7 @@ Collection indices depend on the actual font file; inspect that file to choose t
 {
   "id": "upper-card",
   "type": "rect",
-  "box": [0.08,0.086,0.84,0.354],
+  "box": [0.08888889,0.0625,0.82222222,0.41666667],
   "fill": "#fffefa",
   "stroke": "#e1ddd6",
   "stroke_width": 1,

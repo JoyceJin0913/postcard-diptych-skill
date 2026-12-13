@@ -24,9 +24,9 @@ For a background that should relate to the photographs, read [references/backgro
 
 Use these as the starting template, not restrictions on a user's different reference:
 
-- Portrait **3:4**, normally 1080 × 1440; two cards share their left and right edges and use about 84% of canvas width.
-- Upper card about **16:9**: narrow white strip at left, large scenic photo at right, and an upright instant-photo frame overlapping their internal boundary.
-- Lower card about **3:2**, with a full-height photograph on the left. On the right, default to a light ink-and-color wash (淡彩水墨) drawn from the selected photos. Give one recognizable motif enough pigment and scale to hold its own beside the photo. Let its outer brushstrokes taper and fade individually into the card paper on all sides. Choose the focal area's position from the scene.
+- For new work, size each card to **148 × 100 mm** in landscape (aspect ratio **37:25**), a common China Post format. Stack two equal cards with aligned sides on a portrait 3:4 presentation canvas, normally 1080 × 1440 px. For individual print files, set the trim size to 148 × 100 mm. Revisions use the accepted card sizes unless the user requests resizing.
+- On the upper card, place a narrow white strip at left, a large scenic photo at right, and an upright instant-photo frame overlapping their internal boundary.
+- On the lower card, place a full-height photograph on the left. On the right, default to a light ink-and-color wash (淡彩水墨) drawn from the selected photos. Give one recognizable motif enough pigment and scale to hold its own beside the photo. Let its outer brushstrokes taper and fade individually into the card paper on all sides. Choose the focal area's position from the scene.
 - Place editable text in quieter parts of the wash. A few light strokes can approach or pass behind the lettering when it still reads easily. Keep each passage together, and follow the user's choices for language, grouping and position. A request for a small photo, another treatment or blank paper overrides the wash. Revisions inherit the accepted treatment.
 - Warm ivory paper and restrained texture by default. Background illustration is optional and remains subordinate to the cards. Use a small dark red ink family, compact Song/Ming-style Chinese, and a smaller upright typewriter-style Latin face when that fits the reference.
 - A modest instant-film filter may affect the image inside the instant-photo frame. Frame geometry and image processing are separate controls.
