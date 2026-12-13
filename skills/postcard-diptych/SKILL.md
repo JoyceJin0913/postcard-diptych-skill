@@ -26,8 +26,8 @@ Use these as the starting template, not restrictions on a user's different refer
 
 - Portrait **3:4**, normally 1080 × 1440; two cards share their left and right edges and use about 84% of canvas width.
 - Upper card about **16:9**: narrow white strip at left, large scenic photo at right, and an upright instant-photo frame overlapping their internal boundary.
-- Lower card about **3:2**: full-height portrait on the left and a white image/text panel on the right.
-- In the right panel, reserve separate text/image slots. A small horizontal image and nearby small text can share a left edge; the two main text fragments may be offset. Avoid mechanically centering every element.
+- Lower card about **3:2**, with a full-height photograph on the left. On the right, default to a light ink-and-color wash (淡彩水墨) drawn from the selected photos. Give one recognizable motif enough pigment and scale to hold its own beside the photo. Let its outer brushstrokes taper and fade individually into the card paper on all sides. Choose the focal area's position from the scene.
+- Place editable text in quieter parts of the wash. A few light strokes can approach or pass behind the lettering when it still reads easily. Keep each passage together, and follow the user's choices for language, grouping and position. A request for a small photo, another treatment or blank paper overrides the wash. Revisions inherit the accepted treatment.
 - Warm ivory paper and restrained texture by default. Background illustration is optional and remains subordinate to the cards. Use a small dark red ink family, compact Song/Ming-style Chinese, and a smaller upright typewriter-style Latin face when that fits the reference.
 - A modest instant-film filter may affect the image inside the instant-photo frame. Frame geometry and image processing are separate controls.
 
@@ -35,10 +35,10 @@ Use these as the starting template, not restrictions on a user's different refer
 
 1. **Read the reference.** Record canvas ratio, card boxes, photo slots, text anchors, overlap order, material, and apparent font character. A screenshot gives font appearance, not an identifiable font file.
 2. **Read the photographs.** Make a concise scene card for each: subject, orientation, meaningful spatial relationships, dominant direction, color/value weight, quiet regions, and safe cropping area. A contact sheet can help with many photos.
-3. **Assign photo roles.** Fit the source to the intended slot and story. Prefer viable crops, complementary content, and coherent light/color; allow the user to lock any meaningful photo even if it scores poorly aesthetically.
+3. **Set the design intent.** Assign photos to their roles and honor any locked choices. For the lower-right panel, note which scene detail it recalls, where the strongest marks belong, where the words will sit and which lines should carry through the composition. Keep this brief with the working layout for later revisions.
 4. **Write a layout specification.** Give every layer a stable ID. Keep text verbatim and explicit. Use real font files for multilingual output. Keep source photographs separate from generated background assets.
-5. **Make an optional background asset.** When a themed background is requested or suits new artwork, derive one or two recognizable motifs from the selected photographs or the user's stated theme. Use the accepted card geometry to place them in visible background areas; reduce their visual weight to suit the photos. Follow the background-prompt reference to generate a standalone asset with the available image tool. Plain paper can remain plain. Keep identifying photographic content out of a background-generation request unless it is necessary and authorized.
-6. **Render and inspect.** Render original files through the specified crops and filters. Check a thumbnail for hierarchy and the full image for photo detail, text, crop safety, and paper effects. Correct the observed issue in its own layer.
+5. **Prepare the artwork.** For the default panel, prompt the image tool for the wash alone at the panel's aspect ratio. Describe the source motif, its direction, the concentrated pigment, the edges that dissolve and the quiet space for type. Request transparent strokes or a ground matched to the actual card. Place the asset above the card and below the text. The outer background has its own optional asset and prompt as described in [background-prompts.md](references/background-prompts.md).
+6. **Inspect the finished composite at three sizes.** At phone size, check that the photo leads and the panel motif remains recognizable. At reading size, read each passage and inspect how pigment meets the paper around it. At detail size, trace visible contours across foliage or other occlusion, checking direction, width and the fade at the ends. Correct the affected layer, then review the composition again. See the review examples in [design-workflow.md](references/design-workflow.md).
 
 Use user-supplied text exactly. For a requested existing poem or quotation, verify the wording and author from a reliable source; do not fabricate an attribution. Use explicit line breaks and check every character in the final render. Dates and places require user input or reliable metadata.
 
@@ -81,6 +81,7 @@ Examples:
 - “换底图／背景和照片主题相关”：follow the background-prompt reference; replace only the background asset or paper settings in a sibling version, preserving the accepted foreground layers.
 - “换一句诗”：replace the relevant text and attribution layers; recheck text fit.
 - “换照片”：replace the source and crop of that photo slot; recheck subject safety.
+- “竹子还是接不上”：trace the stem on both sides of the overlapping leaves in the composite. Redraw the affected section along its intended curve and recheck the surrounding wash against the actual paper.
 
 Do not repeatedly feed flattened generated images back as the original photography. If a render is regenerated from source, intentional crops, resizing, and filters are reproducible operations; do not describe them as bit-for-bit preservation of all original pixels.
 
@@ -88,6 +89,6 @@ Do not repeatedly feed flattened generated images back as the original photograp
 
 Show the artwork and briefly explain the central selection/composition choice. Link the output and editable specification when useful. Keep originals and local project paths out of published examples. Publishing a skill or a project does not by itself authorize publishing its source photographs, private metadata, or third-party reference artwork.
 
-For a generated background, save its final prompt and asset in the local project, record the image tool used, and link the prompt when useful for reuse. Judge it in the finished collage, not only as a standalone illustration.
+For generated artwork, keep the panel wash and any outer background as separate assets with their respective final prompts in the local project. Record the image tool used and assess the result on the finished card.
 
 This workflow adapts scene reading, restraint, and targeted review from Gathered Scenes Zine. Follow this diptych reference and user intent for ratio, borders, language, text length, and background density; the other style's 3:5 ratio, torn seams, and structural high-chroma color are not defaults here.

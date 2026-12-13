@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -84,6 +85,8 @@ def create_sources(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--right-panel", choices=("wash", "photo"), default="wash",
+                        help="Use the lake ink wash (default) or an inset detail photograph.")
     args = parser.parse_args()
     destination = args.output_dir.expanduser().resolve()
     destination.mkdir(parents=True, exist_ok=True)
@@ -93,13 +96,18 @@ def main():
     skill_dir = Path(__file__).resolve().parent.parent
     spec = json.loads((skill_dir / "assets" / "layout.example.json").read_text(encoding="utf-8"))
     create_sources(destination / "photos")
+    if args.right_panel == "wash":
+        art_path = destination / "art" / "panel-wash.png"
+        art_path.parent.mkdir(exist_ok=True)
+        shutil.copyfile(skill_dir / "assets" / "demo-lake-wash.png", art_path)
+    else:
+        panel = next(layer for layer in spec["layers"] if layer["id"] == "lower-art")
+        panel.update(path="photos/detail.jpg", box=[0.589, 0.650, 0.229, 0.098], fit="cover")
     spec["fonts"] = {}
     replacements = {
         "upper-title": "Field notes",
         "upper-label": "Synthetic demo",
-        "poem-start": "Light on water",
-        "source": "Generated shapes\nNo personal photos",
-        "poem-end": "Dusk on the road",
+        "lake-note": "The path ends at the lake.\nTwo flowers on the water.",
     }
     for layer in spec["layers"]:
         if layer["type"] == "text":

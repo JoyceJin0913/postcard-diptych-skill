@@ -79,6 +79,8 @@ A background asset is a photo layer near the beginning with `box:[0,0,1,1]`. Pai
 
 Transparent PNG artwork retains its alpha in a photo layer. To add themed decoration while keeping an existing paper asset, place the transparent artwork after the paper and before the cards, with no instant-photo filter. See [background-prompts.md](background-prompts.md) for generating and reviewing these assets.
 
+For the lower card's ink wash, place a `photo` layer **above the card and below its text**, sized to the right-hand panel. Match the asset's aspect ratio to the panel so the pale tips survive the crop. Leave space for the text inside the illustration and typeset it in separate `text` layers. An explicit small-photo treatment can use a smaller `box` with its own crop. For blank paper, omit the illustration layer. Existing layouts retain the treatment described by their layers.
+
 ## Text
 
 ```json
