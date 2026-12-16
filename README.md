@@ -1,4 +1,32 @@
-# 双明信片 · Postcard Diptych
+# 旅行影像 · 双明信片与实景彩墨
+
+本仓库提供两个可以单独安装的 Codex Skill。
+
+| 想做的图 | 使用的 Skill |
+| --- | --- |
+| 一张照片里，真实人物或主景向四周延伸成写意彩墨 | [`$photo-ink-wash`](skills/photo-ink-wash/SKILL.md) |
+| 上下两张明信片，搭配拍立得、文字与独立画稿 | [`$postcard-diptych`](skills/postcard-diptych/SKILL.md) |
+
+## 实景彩墨 · Photo Ink Wash
+
+“神庙同款”从照片里选一两处自然的接笔位置。例如，檐线沿原来的透视延伸成飞白，真实船桨的末端化作一笔浓墨，落在淡青水纹上。默认使用彩墨洇染与宣纸留白。需要水滴效果时，可指定只让某一段边缘出现透亮的水光。
+
+只安装这个 Skill 时，在仓库根目录运行以下命令。目标目录已有同名技能时请先比较本地版本。
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R skills/photo-ink-wash ~/.codex/skills/
+```
+
+在新对话里附上原片，输入
+
+```text
+用 $photo-ink-wash 做神庙同款实景彩墨。保留人物和脚下的影子，让屋檐与石板路顺着原来的方向洇入宣纸。
+```
+
+图像编辑工具负责生成画稿。[创作示例](skills/photo-ink-wash/references/visual-recipe.md)讲解怎样迁移到街巷和海岸。需要可重复的代码合成时，可用[原片回贴工具](skills/photo-ink-wash/references/blending.md)指定保护区域并导出蒙版。
+
+## 双明信片 · Postcard Diptych
 
 一个为旅行照片设计的 Codex Skill：先理解照片与参考图，再把照片、卡片、拍立得、文字和背景编排为独立图层，制作上下两张明信片组成的拼贴图。
 
@@ -12,7 +40,7 @@
 
 新作的上下两张横卡统一采用中国邮政常用的 148 × 100 毫米成品规格（37:25），整组用 3:4 竖版画布展示。上卡采用窄白条、大风景和叠压拍立得。下卡左侧放主照，右侧从入选照片里提炼一两个形态画成淡彩水墨。浓处让人认出源景，四周笔触逐渐融入卡纸，文字排在疏处。指定小照片、留白或另一种构图时，按指定形式处理。
 
-## 安装为 Codex Skill
+## 安装双明信片 Skill
 
 ```bash
 git clone https://github.com/JoyceJin0913/postcard-diptych-skill.git
@@ -97,6 +125,6 @@ python3 -m unittest discover -s tests -v
 
 ## 设计来源
 
-工作流在 Scene Card、视觉留白与针对性修正的方法上参考了 Zeejay0 的 Gathered Scenes Zine v1.3。双明信片版式规范、布局数据和确定性渲染实现为本项目编写。
+两个 Skill 的场景分析、抽象取舍与针对性修正方法参考了 Zeejay0 的 Gathered Scenes Zine v1.3。双明信片版式规范、实景彩墨流程和本地合成工具为本项目编写。
 
 MIT License · JoyceJin0913

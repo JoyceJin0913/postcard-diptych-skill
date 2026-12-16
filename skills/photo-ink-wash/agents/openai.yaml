@@ -1,0 +1,4 @@
+interface:
+  display_name: "实景彩墨 · Photo Ink Wash"
+  short_description: "保留原片人物与主景，让屋檐、树影和水纹自然延伸成写意彩墨。"
+  default_prompt: "用 $photo-ink-wash 将这张照片做成一幅实景彩墨拼贴，保留主体，让周围景物顺着原有线条洇入宣纸。"
