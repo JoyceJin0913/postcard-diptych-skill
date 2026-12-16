@@ -21,10 +21,12 @@ cp -R skills/photo-ink-wash ~/.codex/skills/
 在新对话里附上原片，输入
 
 ```text
-用 $photo-ink-wash 做神庙同款实景彩墨。保留人物和脚下的影子，让屋檐与石板路顺着原来的方向洇入宣纸。
+用 $photo-ink-wash 做神庙同款实景彩墨。先生成渐变地图，再用它拼接原片和彩墨稿。保留人物和脚下的影子，让屋檐与石板路顺着原来的方向洇入宣纸。
 ```
 
-图像编辑工具负责生成画稿。[创作示例](skills/photo-ink-wash/references/visual-recipe.md)讲解怎样迁移到街巷和海岸。需要可重复的代码合成时，可用[原片回贴工具](skills/photo-ink-wash/references/blending.md)指定保护区域并导出蒙版。
+默认先做一张可编辑的灰度地图。白色保留原片，黑色显示彩墨稿，灰色控制过渡。比如沿着船桨从握柄到桨叶渐渐变暗，手仍是实拍，桨叶就能化作墨笔。想先看分区，可以说“只出渐变地图，先不拼接”。
+
+图像编辑工具负责生成画稿。[创作示例](skills/photo-ink-wash/references/visual-recipe.md)讲解怎样迁移到街巷和海岸。[两步合成指南](skills/photo-ink-wash/references/blending.md)提供导出地图和读取地图的命令。调整实拍占比时，换一张地图就能复用原片和彩墨稿。
 
 ## 双明信片 · Postcard Diptych
 
