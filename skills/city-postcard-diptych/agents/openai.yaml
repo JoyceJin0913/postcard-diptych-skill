@@ -1,4 +1,4 @@
 interface:
   display_name: "城市剪影 · 双明信片"
-  short_description: "从整组旅行照提取配色和城市图形，用虚化底图和三图交界抠图制作双明信片"
-  default_prompt: "用 $city-postcard-diptych 把这组旅行照片做成城市双明信片，每张照片只用一次。"
+  short_description: "从整组旅行照提炼配色与代表性图形，搭配虚化底图和三图交界抠图"
+  default_prompt: "用 $city-postcard-diptych 做一对旅行明信片，从整组照片中自己挑选代表性元素，右上角优先用纯图形，每张原片只用一次。"

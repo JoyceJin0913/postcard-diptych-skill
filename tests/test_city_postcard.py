@@ -49,6 +49,25 @@ class CityPostcardTest(unittest.TestCase):
         for xy in [(530, 650), (630, 585), (630, 710), (590, 652)]:
             self.assertEqual(bottom.getpixel(xy), (255, 215, 0))
 
+    def test_panel_keeps_off_center_art_and_empty_center(self):
+        art = Image.new("RGBA", (37, 50))
+        art.paste("navy", (2, 18, 10, 32))
+        art.save(self.root / "panel.png")
+        pure = city.compose(self.root, self.spec)["top"]
+        self.assertEqual(pure.getpixel((888 + 144, 600)), (0, 0, 128))
+        self.assertEqual(pure.getpixel((888 + 444, 600)), (255, 242, 221))
+
+        # A declared source tracks an existing inset and never adds a central copy.
+        self.spec["photos"]["extra"] = "extra.png"
+        Image.new("RGB", (7, 7), "gold").save(self.root / "extra.png")
+        self.spec["panel"]["source"] = "extra"
+        with Image.open(self.root / "extra.png") as inset:
+            art.paste(inset, (25, 22))
+        art.save(self.root / "panel.png")
+        mixed = city.compose(self.root, self.spec)["top"]
+        self.assertEqual(mixed.getpixel((888 + 672, 600)), (255, 215, 0))
+        self.assertEqual(mixed.getpixel((888 + 444, 600)), (255, 242, 221))
+
     def test_same_photo_under_different_filename(self):
         shutil.copyfile(self.root / "0.png", self.root / "4.png")
         with self.assertRaisesRegex(ValueError, "Repeated photo"):
