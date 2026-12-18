@@ -1,0 +1,20 @@
+{
+  "photos": {
+    "canal": "photos/01.jpg",
+    "stone": "photos/02.jpg",
+    "train": "photos/03.jpg",
+    "breakfast": "photos/04.jpg",
+    "lagoon": "photos/05.jpg",
+    "boat": "photos/06.jpg"
+  },
+  "hero": {"source": "canal", "focus": [0.38, 0.5]},
+  "backdrop": {"source": "lagoon", "blur": 6, "crop": [0.04, 0.52, 0.41, 0.89]},
+  "left": {"source": "stone", "focus": [0.45, 0.85]},
+  "upper": {"source": "train", "focus": [0.5, 0.70]},
+  "lower": {"source": "breakfast", "focus": [0.46, 0.65]},
+  "cutout": {"source": "boat", "file": "art/cutout.png", "width": 0.21, "offset": [0, 0]},
+  "panel": {"file": "art/city.png"},
+  "palette": {"frame": "#164744", "paper": "#FFF2DD", "ink": "#174542", "accent": "#E3AD37"},
+  "title": {"font": "fonts/typewriter.ttf", "lines": ["Venezia", "Laguna"]},
+  "caption": {"font": "fonts/song.ttf", "lines": ["从石窗里望出去，", "一桨划碎了满河的光。"]}
+}

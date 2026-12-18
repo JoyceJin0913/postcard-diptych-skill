@@ -1,11 +1,31 @@
 # 旅行影像 · 双明信片与实景彩墨
 
-本仓库提供两个可以单独安装的 Codex Skill。
+本仓库提供三个可以单独安装的 Codex Skill。
 
 | 想做的图 | 使用的 Skill |
 | --- | --- |
 | 一张照片里，真实人物或主景向四周延伸成写意彩墨 | [`$photo-ink-wash`](skills/photo-ink-wash/SKILL.md) |
 | 上下两张明信片，搭配拍立得、文字与独立画稿 | [`$postcard-diptych`](skills/postcard-diptych/SKILL.md) |
+| 上卡有城市图形，下卡三张实拍交界处有抠图，底图虚化 | [`$city-postcard-diptych`](skills/city-postcard-diptych/SKILL.md) |
+
+## 城市剪影 · City Postcard Diptych
+
+用整组旅行照决定外框、纸色与强调色。上卡左侧保留实拍，右侧提炼这座城市特有的轮廓。下卡用独立照片做虚化背景，三张清晰小图呈左一右二排列，透明抠图压在三图交界处。标准版用六张不同的照片，另配一幅城市图形。裁切、虚化和抠图都占用各自的原片。
+
+在仓库根目录可单独安装，不依赖其他技能。安装前请确认目标目录没有同名技能。
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R skills/city-postcard-diptych ~/.codex/skills/
+```
+
+在新对话里附上原片，输入
+
+```text
+用 $city-postcard-diptych 把这组旅行照做成一对城市明信片，按照片的光线和环境选色，每张原片只用一次。
+```
+
+[合成指南](skills/city-postcard-diptych/references/rendering.md)提供独立脚本的取色、检查与导出方法。画稿和透明抠图需先备好，脚本不生成新的城市风景。
 
 ## 实景彩墨 · Photo Ink Wash
 
@@ -127,6 +147,6 @@ python3 -m unittest discover -s tests -v
 
 ## 设计来源
 
-两个 Skill 的场景分析、抽象取舍与针对性修正方法参考了 Zeejay0 的 Gathered Scenes Zine v1.3。双明信片版式规范、实景彩墨流程和本地合成工具为本项目编写。
+原有双明信片与实景彩墨的场景分析、抽象取舍与针对性修正方法参考了 Zeejay0 的 Gathered Scenes Zine v1.3。双明信片版式规范、实景彩墨流程和本地合成工具为本项目编写。
 
 MIT License · JoyceJin0913
