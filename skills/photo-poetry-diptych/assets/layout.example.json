@@ -1,0 +1,38 @@
+{
+  "photos": {
+    "shore": "photos/01.jpg",
+    "train": "photos/02.jpg",
+    "ticket": "photos/03.jpg",
+    "window": "photos/04.jpg",
+    "sea": "photos/05.jpg",
+    "station": "photos/06.jpg",
+    "bench": "photos/07.jpg"
+  },
+  "slots": {
+    "backdrop": {"source": "shore", "blur": 16},
+    "first": {"source": "train", "focus": [0.5, 0.46]},
+    "second": {"source": "ticket"},
+    "hero": {"source": "window", "focus": [0.52, 0.52]},
+    "feature": {"source": "sea", "mask": "art/sea-mask.png"},
+    "portrait": {"source": "station"},
+    "detail": {"source": "bench"}
+  },
+  "text": {
+    "poem": {
+      "font": "fonts/mincho.otf",
+      "lines": ["日が暮れても", "切符の端に", "海の青が", "まだ残っている"]
+    },
+    "note": {
+      "font": "fonts/typewriter.ttf",
+      "lines": ["Between two stations", "the sea filled the window.", "I kept the little ticket."]
+    },
+    "signature": {
+      "font": "fonts/script.ttf",
+      "lines": ["By the sea"]
+    },
+    "caption": {
+      "font": "fonts/typewriter-bold.ttf",
+      "lines": ["Salt on", "the bench."]
+    }
+  }
+}

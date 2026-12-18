@@ -1,0 +1,4 @@
+interface:
+  display_name: "摄影诗集 · 双明信片"
+  short_description: "按整组旅行照选色，用当地语言写诗，搭配黑白主图与局部留色拼贴"
+  default_prompt: "用 $photo-poetry-diptych 把这组旅行照排成摄影诗集双明信片，按整组照片配色，用旅行地的语言写主诗，保留英文小字。"

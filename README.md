@@ -1,12 +1,32 @@
 # 旅行影像 · 双明信片与实景彩墨
 
-本仓库提供三个可以单独安装的 Codex Skill。
+本仓库提供四个可以单独安装的 Codex Skill。
 
 | 想做的图 | 使用的 Skill |
 | --- | --- |
+| 用黑白主照、当地语言短诗、局部留色和叠片做旅行双卡 | [`$photo-poetry-diptych`](skills/photo-poetry-diptych/SKILL.md) |
 | 一张照片里，真实人物或主景向四周延伸成写意彩墨 | [`$photo-ink-wash`](skills/photo-ink-wash/SKILL.md) |
 | 上下两张明信片，搭配拍立得、文字与独立画稿 | [`$postcard-diptych`](skills/postcard-diptych/SKILL.md) |
 | 上卡有城市图形，下卡三张实拍交界处有抠图，底图虚化 | [`$city-postcard-diptych`](skills/city-postcard-diptych/SKILL.md) |
+
+## 摄影诗集 · Photo Poetry Diptych
+
+把两张 4:3 横卡排进 3:4 竖幅。上卡让彩色小照、短诗和黑白主照彼此呼应，下卡把两张小照错位叠在局部留色的大图上。整组旅行照共同决定配色。主诗可以使用当地语言，其他文字可以独立保留或替换。
+
+在仓库根目录运行以下命令可单独安装。随附排版脚本使用 Python 3.9+ 与 Pillow。
+
+```bash
+mkdir -p ~/.codex/skills
+cp -Rn skills/photo-poetry-diptych ~/.codex/skills/
+```
+
+在新对话里附上旅行照，输入
+
+```text
+用 $photo-poetry-diptych 把这组旅行照做成摄影诗集双明信片。按整组取色，主诗用当地语言，其他小字保留英文。
+```
+
+[排版与复现指南](skills/photo-poetry-diptych/references/rendering.md)介绍整组取色、蒙版、字体、局部换字和分层导出。文案及语种由使用技能的 Agent 结合照片和用户要求决定。
 
 ## 城市剪影 · City Postcard Diptych
 
