@@ -1,0 +1,35 @@
+{
+  "photos": {
+    "window": "photos/window.jpg",
+    "door": "photos/door.jpg",
+    "deck": "photos/deck.jpg",
+    "wind": "photos/wind.jpg",
+    "sky": "photos/sky.jpg"
+  },
+  "slots": {
+    "hero": {"source": "window", "focus": [0.58, 0.5]},
+    "scene": {"source": "door"},
+    "detail": {"source": "deck"},
+    "backdrop": {"source": "wind"}
+  },
+  "bubble": {
+    "art": "art/sailboat.png",
+    "tail": "right",
+    "box": [234, 87, 936, 482]
+  },
+  "text": {
+    "title": {"art": "art/handwriting.png"},
+    "arc": {
+      "font": "fonts/typewriter.ttf",
+      "lines": ["Which way?", "Ask the wind."]
+    },
+    "poem": {
+      "font": "fonts/serif.ttf",
+      "lines": ["今天不上岸，", "我要把两只耳朵", "都借给风，", "让它当船帆。"]
+    },
+    "caption": {
+      "font": "fonts/serif.ttf",
+      "lines": ["小船还没走，", "耳朵先出发了。"]
+    }
+  }
+}

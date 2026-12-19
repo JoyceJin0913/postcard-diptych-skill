@@ -1,13 +1,34 @@
 # 旅行影像 · 双明信片与实景彩墨
 
-本仓库提供四个可以单独安装的 Codex Skill。
+本仓库提供五个可以单独安装的 Codex Skill。
 
 | 想做的图 | 使用的 Skill |
 | --- | --- |
+| 实拍主角配自定义心想气泡、跨边手写标题和波浪短诗 | [`$daydream-journal`](skills/daydream-journal/SKILL.md) |
 | 用黑白主照、当地语言短诗、局部留色和叠片做旅行双卡 | [`$photo-poetry-diptych`](skills/photo-poetry-diptych/SKILL.md) |
 | 一张照片里，真实人物或主景向四周延伸成写意彩墨 | [`$photo-ink-wash`](skills/photo-ink-wash/SKILL.md) |
 | 上下两张明信片，搭配拍立得、文字与独立画稿 | [`$postcard-diptych`](skills/postcard-diptych/SKILL.md) |
 | 上卡有城市图形，下卡三张实拍交界处有抠图，底图虚化 | [`$city-postcard-diptych`](skills/city-postcard-diptych/SKILL.md) |
+
+## 幻想手记 · Daydream Journal
+
+上卡让主角的心事浮进云朵气泡，下卡用波浪短句、小横照和一段诗接住这个念头。外底、纸面和字色由整组照片共同决定，包括没有排进画面的原片。气泡可以放一句原话、一幅透明插画，或一枚自带云框的完整贴图。
+
+在仓库根目录可单独安装。排版工具使用 Python 3.9+ 与 Pillow。把愿望画成插图时，另用所在环境的图像生成工具。
+
+```bash
+mkdir -p ~/.codex/skills
+cp -Rn skills/daydream-journal ~/.codex/skills/
+```
+
+在新对话里附上照片，试试这两句。
+
+```text
+用 $daydream-journal 把这组照片做成幻想手记。主角想自由自在地当个少爷，气泡里用像素小插画表现。
+只把气泡换成「今天去看海」，其他画面和诗句保持不变。
+```
+
+[排版与更换气泡](skills/daydream-journal/references/rendering.md)介绍整组取色、气泡方向、换字和分层导出。[示例配置](skills/daydream-journal/assets/layout.example.json)可以复制到自己的照片项目里。
 
 ## 摄影诗集 · Photo Poetry Diptych
 

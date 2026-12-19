@@ -1,0 +1,4 @@
+interface:
+  display_name: "幻想手记 · Daydream Journal"
+  short_description: "按整组照片取色，将自定义心愿画进气泡，排成复古双明信片"
+  default_prompt: "用 $daydream-journal 把这组照片排成幻想手记，按全组取色，气泡画主角最想做的事。"
